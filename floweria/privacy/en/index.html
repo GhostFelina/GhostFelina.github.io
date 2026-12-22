@@ -22,8 +22,8 @@
 <header class="hero">
 <h1>Privacy Policy</h1>
 <p class="lede">Floweria is a calm game about gathering flowers in a mountain valley at golden hour. You need no account, no internet connection and no personal details to play.</p>
-<p class="meta">Last updated: 18 December 2026 · Developer: Cortexia System</p>
-<p class="meta">New in this update: optional Google sign-in, optional in-app purchases and optional rewarded videos in the Android version. Details: <a href="#changes">Changes</a>.</p>
+<p class="meta">Last updated: 22 December 2026 · Developer: Cortexia System</p>
+<p class="meta">New in this update: Android’s own backup, the purchase list held in backups, and how diamonds move to a new device. Details: <a href="#changes">Changes</a>.</p>
 </header>
 
 <section class="card promise" aria-labelledby="short">
@@ -32,8 +32,8 @@
 <li>No analytics and no tracking in the game. We do not sell your data.</li>
 <li>The only ads are optional rewarded videos in the Android version, which start only when you choose to watch one. They are marked as child-directed, never personalized, and the advertising ID is not used.</li>
 <li>Purchases are optional and only in the Android version. Every payment is confirmed on Google Play’s own purchase screen; your card details never reach us.</li>
-<li>Without an account your progress stays only on your device, and the game never sends your name, email address or contact details anywhere.</li>
-<li>The account is optional. If you open one, with an email address or (on Android) your Google account, we keep only your email address, an account ID and a backup of your game progress.</li>
+<li>Without an account your progress is kept on your device and does not reach us, and the game never sends your name, email address or contact details anywhere. If Android backup is on in your phone, a copy of your game save is also kept in the backup of your own Google account; we cannot access that copy.</li>
+<li>The account is optional. If you open one, with an email address or (on Android) your Google account, we keep only your email address, an account ID and a backup of your game save (your progress and, if you have one, your purchase list).</li>
 <li>You can delete your account at any time, in the game or by email.</li>
 </ul>
 </section>
@@ -66,8 +66,11 @@
 <section aria-labelledby="data">
 <h2 id="data">What data we use and why</h2>
 
-<h3>Without an account: only on your device</h3>
-<p>Your game progress, flower journal, outfits, language, sound and display preferences, and the game’s own health log (technical problems from recent sessions, with no identifiers) are saved on your device. Unless you open an account, none of this leaves the device or reaches us.</p>
+<h3>Without an account: on your device</h3>
+<p>Your game progress, flower journal, outfits, language, sound and display preferences, and the game’s own health log (technical problems from recent sessions, with no identifiers) are saved on your device. Unless you open an account, none of this reaches us.</p>
+
+<h3 id="android-backup">Android’s own backup</h3>
+<p>If Google backup is on in your phone’s settings, Android keeps a copy of your game save file (progress, preferences and, if you have one, your purchase list) in the backup of your own Google account, from version 2.0.1 on, and can move it when you change phones. We cannot access that copy. The sign-in key of your Floweria account is not part of it. You can switch the backup off in your phone’s settings.</p>
 
 <h3>Optional Floweria account (cloud backup)</h3>
 <p>If you want to back up your progress or move it to another device, you can open an account in Settings › Account, with an email address and password or, on Android, with your Google account. It is off by default and never needed to play. If you open one, we use:</p>
@@ -79,14 +82,14 @@
 <tr><td>Password</td><td data-label="Why">To sign in. The password goes straight to Google; we cannot see it and do not store it.</td><td data-label="Where">Google Firebase Authentication</td></tr>
 <tr><td>Google sign-in (Android, if you choose it)</td><td data-label="Why">To sign in with your Google account. Google gives us a one-time sign-in token with your Google account ID and email address. We do not ask for your name, photo or contacts, and we never see your Google password.</td><td data-label="Where">Google Firebase Authentication</td></tr>
 <tr><td>Account ID (Firebase user ID)</td><td data-label="Why">To know the backup is yours. Firebase also records when the account was created and last signed in. On Android it is also the buyer ID that lets your purchases follow your account (see <a href="#purchases">In-app purchases</a>).</td><td data-label="Where">Firebase, the Neon database and, on Android, RevenueCat</td></tr>
-<tr><td>Game progress backup</td><td data-label="Why">To restore your progress and move it between devices. It holds in-game progress (level, coins, flowers found, journal, outfits, story, quests), the game’s version number and the time of the backup.</td><td data-label="Where">Neon database (EU)</td></tr>
+<tr><td>Game progress backup</td><td data-label="Why">To restore your progress and move it between devices. It holds in-game progress (level, coins, flowers found, journal, outfits, story, quests), the game’s version number and the time of the backup. If you bought something on Android, it also holds your purchase list: product, date, store transaction ID and the random buyer ID the purchase belongs to. Deleting your account deletes this list from the backup too.</td><td data-label="Where">Neon database (EU)</td></tr>
 <tr><td>Account status</td><td data-label="Why">To know whether the account is active or frozen. It includes the dates the account was opened and frozen, and your game language.</td><td data-label="Where">Neon database (EU)</td></tr>
 </tbody>
 </table>
 <p>We use this data only to sign you in, to keep and restore your backup and, on Android, to link your purchases to your account. We do not use it for ads, analytics or profiling. Your sound and display preferences are not part of the backup; they stay on your device.</p>
 
 <h3>Google Play Games (Android only, optional)</h3>
-<p>On Android you can turn on Google Play Games in Settings › Account. If you do, a copy of your progress, your achievements and your leaderboard scores are saved to your Google Play Games account. Google provides this service under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. Scores sent to a leaderboard may be visible to other players with your profile, depending on your Play Games settings. Floweria does not receive or store your Play Games profile name, email address or player ID. With the option off, the game never connects to Play Games.</p>
+<p>On Android you can turn on Google Play Games in Settings › Account. If you do, a copy of your progress (with your purchase list, if you have one), your achievements and your leaderboard scores are saved to your Google Play Games account. Google provides this service under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. Scores sent to a leaderboard may be visible to other players with your profile, depending on your Play Games settings. Floweria does not receive or store your Play Games profile name, email address or player ID. With the option off, the game never connects to Play Games.</p>
 
 <h3>When you write to us</h3>
 <p>If you email us, we use your email address and message only to answer you. The “Copy info” button in Settings › About › Support copies the game version, operating system, device model, graphics chip, game language and the on-device health log to your clipboard. This reaches us only if you paste it into an email and send it yourself.</p>
@@ -99,7 +102,8 @@
 <h2 id="purchases">In-app purchases (optional)</h2>
 <p>Floweria is free to play and everything in the game can be found by playing. In the Android version, the shop’s “Support the valley” section offers an optional supporter pack and diamonds. Purchases are entirely optional, contain no ads or random paid rewards, and every payment is confirmed on Google Play’s own purchase screen. The iPhone version currently has no purchases.</p>
 <p>Payments are processed by Google Play. To verify a purchase and let you restore it, the purchase record is shared with our purchase infrastructure provider <strong>RevenueCat, Inc.</strong> (USA). RevenueCat receives: an app user ID (your Floweria account’s random ID if you are signed in, otherwise an anonymous random ID created by RevenueCat), the product bought, the purchase date, the Google Play order/transaction ID and the price and currency. When the game starts, it asks RevenueCat which purchases belong to this ID, so what you bought is always there. Your card or bank details never reach us or RevenueCat, and your name and email address are not sent to RevenueCat. No advertising ID or device identifiers are collected.</p>
-<p>This information is used only to deliver and restore what you bought, to handle refunds and to meet legal accounting duties. Purchase records are kept for as long as tax and accounting law requires. Deleting your account deletes your game data; past purchase records may be kept for that legal period. Refunds are requested through Google Play. Settings › About › Restore purchases brings your purchases to a new device.</p>
+<p>This information is used only to deliver and restore what you bought, to handle refunds and to meet legal accounting duties. Purchase records are kept for as long as tax and accounting law requires. Deleting your account deletes your game data; past purchase records may be kept for that legal period. Refunds are requested through Google Play. </p>
+<p><strong>Moving to a new device:</strong> Settings › About › Restore purchases brings the Supporter Pack to your new device. Diamonds you bought move with your game save; the safest way is the cloud backup of your Floweria account. If your save has no backup at all, the diamonds may not come to the new device.</p>
 <p>RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a> · Google privacy policy: <a href="https://policies.google.com/privacy?hl=en">policies.google.com/privacy</a></p>
 </section>
 
@@ -114,12 +118,13 @@
 <h2 id="where">Where it is stored</h2>
 <ul>
 <li><strong>Google Firebase Authentication:</strong> email address, password (if you use one), the Google account ID you sign in with (if you use Google sign-in), and the account ID. It runs on Google’s infrastructure, so your data may be processed outside your country.</li>
-<li><strong>Neon (PostgreSQL database):</strong> the game backup and account status, stored in the European Union on servers in Frankfurt, Germany.</li>
+<li><strong>Neon (PostgreSQL database):</strong> the game backup (with your purchase list, if you have one) and account status, stored in the European Union on servers in Frankfurt, Germany.</li>
 <li><strong>RevenueCat (purchases, Android):</strong> the purchase records described under <a href="#purchases">In-app purchases</a>. RevenueCat, Inc. is based in the United States, so this data may be processed there.</li>
 <li><strong>Your device:</strong> game progress and preferences, the purchases you own and the daily rewarded-video counter. If you opened an account, the sign-in key that keeps you signed in is also in the game’s own storage. Your email address and password are not stored on the device.</li>
+<li><strong>The Android backup in your Google account (if it is on):</strong> the copy of your save described under <a href="#android-backup">Android’s own backup</a>. It is kept by Google in your own account; we cannot access it.</li>
 </ul>
 <p>Every connection between the game and these services is encrypted (HTTPS). As with any internet connection, these services technically see the IP address of the connecting device; we do not store it in our database.</p>
-<p>Google Play keeps its own record of your orders in your Google account, and Google AdMob processes ad data under Google’s own rules; neither is stored by us.</p>
+<p>Google Play keeps its own record of your orders in your Google account, and Google AdMob processes ad data under Google’s own rules; we do not store these records of Google’s.</p>
 <p>These pages are published on GitHub Pages. They use no cookies, tracking code or outside scripts. GitHub may log visitors’ IP addresses for security under its own rules.</p>
 </section>
 
@@ -142,7 +147,8 @@
 <ul>
 <li><strong>Account and backup:</strong> until you delete them. Deleting the account in the game removes it at once. Copies in the providers’ backups expire within 30 days.</li>
 <li><strong>Frozen account:</strong> syncing stops; the account and backup are kept until you reopen or delete it.</li>
-<li><strong>Purchase records:</strong> for as long as tax and accounting law requires, even if you delete your account (see <a href="#purchases">In-app purchases</a>). Google Play keeps its own order history under Google’s rules.</li>
+<li><strong>Purchase records:</strong> for as long as tax and accounting law requires, even if you delete your account (see <a href="#purchases">In-app purchases</a>). Google Play keeps its own order history under Google’s rules. The purchase list in your cloud backup is deleted with your account.</li>
+<li><strong>Android backup:</strong> kept by Google under its own backup rules. Deleting the Floweria account does not delete this copy; you can delete it from the backups in your Google account.</li>
 <li><strong>Rewarded video data:</strong> Floweria keeps none. Google keeps ad data under its own rules; the daily video counter stays on your device.</li>
 <li><strong>Support emails:</strong> as long as needed for your request.</li>
 <li><strong>Data on your device:</strong> until you remove the game or clear its data.</li>
@@ -165,7 +171,7 @@
 <p><span class="path">Settings › Account › Freeze account</span> stops syncing and signs you out on this device; the cloud backup is kept. You can reopen the account when you sign in again.</p>
 <h3>Data on your device</h3>
 <ul>
-<li><strong>Android:</strong> Settings › Apps › Floweria › Storage › Clear data, or uninstall the app.</li>
+<li><strong>Android:</strong> Settings › Apps › Floweria › Storage › Clear data, or uninstall the app. If Android backup is on, your save may come back when you install the game again; if you do not want that, delete the backup in your Google account too.</li>
 <li><strong>iPhone:</strong> touch and hold the Floweria icon and tap Delete App (or Settings › General › iPhone Storage › Floweria › Delete App).</li>
 <li><strong>Google Play Games:</strong> you can delete data saved to Play Games in the Google Play Games app settings.</li>
 </ul>
@@ -208,6 +214,7 @@
 <section aria-labelledby="changes">
 <h2 id="changes">Changes</h2>
 <p>We update this policy as the game changes. The current version always lives at this address, and the “last updated” date at the top changes with it. If there is an important change in how data is used, we will say so clearly at the top of this page.</p>
+<p><strong>22 December 2026:</strong> explained Android’s own backup, the purchase list held in the cloud backup and the Google Play Games copy (from version 2.0.1 on), and how diamonds you bought move to a new device.</p>
 <p><strong>18 December 2026:</strong> added optional Google sign-in, optional in-app purchases through Google Play and RevenueCat, and optional rewarded videos through Google AdMob, all in the Android version.</p>
 <p>This policy is published in Turkish and English. In the game’s other languages, the summary on the Settings › Privacy screen applies.</p>
 </section>

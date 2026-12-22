@@ -22,8 +22,8 @@
 <header class="hero">
 <h1>Gizlilik Politikası</h1>
 <p class="lede">Floweria, altın saatte bir dağ vadisinde çiçek topladığınız sakin bir oyun. Oynamak için hesap, internet ya da kişisel bilgi gerekmez.</p>
-<p class="meta">Son güncelleme: 18 Aralık 2026 · Geliştirici: Cortexia System</p>
-<p class="meta">Bu güncellemede yeni: Android sürümünde isteğe bağlı Google ile giriş, isteğe bağlı uygulama içi satın almalar ve isteğe bağlı ödüllü videolar. Ayrıntılar: <a href="#degisiklikler">Değişiklikler</a>.</p>
+<p class="meta">Son güncelleme: 22 Aralık 2026 · Geliştirici: Cortexia System</p>
+<p class="meta">Bu güncellemede yeni: Android’in kendi yedeklemesi, yedeklerdeki satın alma listesi ve elmasların yeni cihaza nasıl taşındığı. Ayrıntılar: <a href="#degisiklikler">Değişiklikler</a>.</p>
 </header>
 
 <section class="card promise" aria-labelledby="kisaca">
@@ -32,8 +32,8 @@
 <li>Oyunda analiz (istatistik) aracı ve takip yok. Verilerinizi satmıyoruz.</li>
 <li>Tek reklam türü, Android sürümünde yalnız siz izlemeyi seçtiğinizde başlayan isteğe bağlı ödüllü videolardır. Bu videolar çocuklara yönelik olarak işaretlenir, hiçbir zaman kişiselleştirilmez ve reklam kimliği kullanılmaz.</li>
 <li>Satın almalar isteğe bağlıdır ve yalnız Android sürümündedir. Her ödeme Google Play’in kendi satın alma penceresinde onaylanır; kart bilgileriniz bize hiç ulaşmaz.</li>
-<li>Hesap açmazsanız ilerlemeniz yalnız cihazınızda durur ve oyun adınızı, e-posta adresinizi ya da iletişim bilgilerinizi hiçbir yere göndermez.</li>
-<li>Hesap isteğe bağlıdır. E-posta adresinizle ya da (Android’de) Google hesabınızla açarsanız yalnız e-posta adresiniz, bir hesap kimliği ve oyun ilerlemenizin yedeği saklanır.</li>
+<li>Hesap açmazsanız ilerlemeniz cihazınızda durur ve bize ulaşmaz; oyun adınızı, e-posta adresinizi ya da iletişim bilgilerinizi hiçbir yere göndermez. Telefonunuzda Android yedeklemesi açıksa oyun kaydınızın bir kopyası sizin Google hesabınızdaki yedekte de bulunur; bu kopyaya biz erişemeyiz.</li>
+<li>Hesap isteğe bağlıdır. E-posta adresinizle ya da (Android’de) Google hesabınızla açarsanız yalnız e-posta adresiniz, bir hesap kimliği ve oyun kaydınızın yedeği (ilerlemeniz ve varsa satın alma listeniz) saklanır.</li>
 <li>Hesabınızı istediğiniz an oyunun içinden ya da e-postayla silebilirsiniz.</li>
 </ul>
 </section>
@@ -66,8 +66,11 @@
 <section aria-labelledby="veriler">
 <h2 id="veriler">Hangi verileri, neden kullanıyoruz</h2>
 
-<h3>Hesap olmadan: yalnız cihazınızda</h3>
-<p>Oyun ilerlemeniz, çiçek günlüğünüz, kıyafetleriniz, dil, ses ve görüntü tercihleriniz ve oyunun kendi sağlık kaydı (son oturumlarda yaşanan teknik sorunlar; kimlik bilgisi içermez) cihazınızda saklanır. Hesap açmadıkça bunlar cihazdan çıkmaz ve bize ulaşmaz.</p>
+<h3>Hesap olmadan: cihazınızda</h3>
+<p>Oyun ilerlemeniz, çiçek günlüğünüz, kıyafetleriniz, dil, ses ve görüntü tercihleriniz ve oyunun kendi sağlık kaydı (son oturumlarda yaşanan teknik sorunlar; kimlik bilgisi içermez) cihazınızda saklanır. Hesap açmadıkça bunlar bize ulaşmaz.</p>
+
+<h3 id="android-yedegi">Android’in kendi yedeklemesi</h3>
+<p>Telefonunuzun ayarlarında Google yedeklemesi açıksa Android, 2.0.1 sürümünden itibaren oyun kayıt dosyanızın (ilerleme, tercihler ve varsa satın alma listesi) bir kopyasını sizin Google hesabınızdaki yedekte tutar ve yeni bir telefona geçerken aktarabilir. Bu kopyaya biz erişemeyiz. Floweria hesabınızın giriş anahtarı bu kopyaya girmez. Yedeklemeyi telefonunuzun ayarlarından kapatabilirsiniz.</p>
 
 <h3>İsteğe bağlı Floweria hesabı (bulut yedeği)</h3>
 <p>İlerlemenizi yedeklemek ya da başka bir cihaza taşımak isterseniz Ayarlar › Hesap bölümünden e-posta ve parolayla ya da Android’de Google hesabınızla bir hesap açabilirsiniz. Bu seçenek varsayılan olarak kapalıdır ve oynamak için gerekmez. Hesap açarsanız şunlar kullanılır:</p>
@@ -79,14 +82,14 @@
 <tr><td>Parola</td><td data-label="Neden">Giriş yapmak. Parola doğrudan Google’a gönderilir; biz göremeyiz ve saklamayız.</td><td data-label="Nerede">Google Firebase Authentication</td></tr>
 <tr><td>Google ile giriş (Android, seçerseniz)</td><td data-label="Neden">Google hesabınızla giriş yapmak. Google bize Google hesap kimliğinizi ve e-posta adresinizi içeren tek kullanımlık bir giriş jetonu verir. Adınızı, fotoğrafınızı ya da kişilerinizi istemeyiz; Google parolanızı hiçbir zaman görmeyiz.</td><td data-label="Nerede">Google Firebase Authentication</td></tr>
 <tr><td>Hesap kimliği (Firebase kullanıcı kimliği)</td><td data-label="Neden">Yedeğin size ait olduğunu bilmek. Firebase, hesabın açılış ve son giriş zamanını da kaydeder. Android’de satın almalarınızın hesabınıza bağlı kalmasını sağlayan alıcı kimliği olarak da kullanılır (bkz. <a href="#satin-almalar">Uygulama içi satın almalar</a>).</td><td data-label="Nerede">Firebase, Neon veritabanı ve Android’de RevenueCat</td></tr>
-<tr><td>Oyun ilerlemesinin yedeği</td><td data-label="Neden">İlerlemenizi geri yüklemek ve cihazlar arasında taşımak. Yedekte oyun içi ilerleme (seviye, altın, toplanan çiçekler, günlük, kıyafetler, hikâye, görevler), oyunun sürüm numarası ve yedeğin zamanı bulunur.</td><td data-label="Nerede">Neon veritabanı (AB)</td></tr>
+<tr><td>Oyun ilerlemesinin yedeği</td><td data-label="Neden">İlerlemenizi geri yüklemek ve cihazlar arasında taşımak. Yedekte oyun içi ilerleme (seviye, altın, toplanan çiçekler, günlük, kıyafetler, hikâye, görevler), oyunun sürüm numarası ve yedeğin zamanı bulunur. Android’de satın alma yaptıysanız satın alma listeniz de bulunur: ürün, tarih, mağaza işlem kimliği ve satın almanın bağlı olduğu rastgele alıcı kimliği. Hesabınızı sildiğinizde yedekteki bu liste de silinir.</td><td data-label="Nerede">Neon veritabanı (AB)</td></tr>
 <tr><td>Hesap durumu</td><td data-label="Neden">Hesabın açık ya da dondurulmuş olduğunu bilmek. Açılış ve dondurma tarihi ile oyun dilinizi içerir.</td><td data-label="Nerede">Neon veritabanı (AB)</td></tr>
 </tbody>
 </table>
 <p>Bu verileri yalnız giriş yapmanız, yedeğinizi saklamak ve geri yüklemek ve Android’de satın almalarınızı hesabınıza bağlamak için kullanırız. Reklam, analiz ya da profil çıkarmak için kullanmayız. Ses ve görüntü tercihleriniz yedeğe girmez, cihazınızda kalır.</p>
 
 <h3>Google Play Oyunlar (yalnız Android, isteğe bağlı)</h3>
-<p>Android’de Ayarlar › Hesap bölümünden Google Play Oyunlar’ı açabilirsiniz. Açarsanız ilerlemenizin bir kopyası, başarımlarınız ve sıralama puanlarınız Google Play Oyunlar hesabınıza kaydedilir. Bu hizmeti Google sağlar ve <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>’na tabidir. Sıralamaya gönderilen puanlar, Play Oyunlar ayarlarınıza göre diğer oyunculara profilinizle görünebilir. Floweria, Play Oyunlar profil adınızı, e-postanızı ya da oyuncu kimliğinizi almaz ve saklamaz. Seçenek kapalıyken oyun Play Oyunlar’a hiç bağlanmaz.</p>
+<p>Android’de Ayarlar › Hesap bölümünden Google Play Oyunlar’ı açabilirsiniz. Açarsanız ilerlemenizin bir kopyası (varsa satın alma listenizle birlikte), başarımlarınız ve sıralama puanlarınız Google Play Oyunlar hesabınıza kaydedilir. Bu hizmeti Google sağlar ve <a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a>’na tabidir. Sıralamaya gönderilen puanlar, Play Oyunlar ayarlarınıza göre diğer oyunculara profilinizle görünebilir. Floweria, Play Oyunlar profil adınızı, e-postanızı ya da oyuncu kimliğinizi almaz ve saklamaz. Seçenek kapalıyken oyun Play Oyunlar’a hiç bağlanmaz.</p>
 
 <h3>Bize yazdığınızda</h3>
 <p>Bize e-posta gönderirseniz e-posta adresinizi ve iletinizi yalnız size yanıt vermek için kullanırız. Ayarlar › Hakkında › Destek bölümündeki “Bilgileri kopyala” düğmesi; oyun sürümünü, işletim sistemini, cihaz modelini, ekran kartını, oyun dilini ve cihazdaki sağlık kaydını panoya kopyalar. Bu bilgiler yalnız siz e-postanıza yapıştırıp gönderirseniz bize ulaşır.</p>
@@ -99,7 +102,8 @@
 <h2 id="satin-almalar">Uygulama içi satın almalar (isteğe bağlı)</h2>
 <p>Floweria ücretsiz oynanır ve oyundaki her şey oynayarak bulunabilir. Android sürümünde dükkândaki “Vadiye destek ol” bölümünde isteğe bağlı bir destek paketi ve elmas satın alınabilir. Satın almalar tamamen isteğe bağlıdır, reklam ya da rastgele ücretli ödül içermez ve her ödeme Google Play’in kendi satın alma penceresinde onaylanır. iPhone sürümünde şu anda satın alma yoktur.</p>
 <p>Ödemeyi Google Play işler. Satın almayı doğrulamak ve geri yükleyebilmeniz için satın alma kaydı, satın alma altyapı sağlayıcımız <strong>RevenueCat, Inc.</strong> (ABD) ile paylaşılır. RevenueCat’e giden bilgiler: bir uygulama kullanıcı kimliği (Floweria hesabınıza giriş yaptıysanız hesabınızın rastgele kimliği, yapmadıysanız RevenueCat’in rastgele oluşturduğu anonim bir kimlik), satın alınan ürün, satın alma tarihi, Google Play sipariş/işlem kimliği ve fiyat ile para birimi. Oyun açılırken bu kimliğe ait satın almaları RevenueCat’e sorar; böylece satın aldıklarınız hep yerinde olur. Kart ya da banka bilgileriniz bize de RevenueCat’e de hiç ulaşmaz; adınız ve e-posta adresiniz RevenueCat’e gönderilmez. Reklam kimliği ve cihaz kimlikleri toplanmaz.</p>
-<p>Bu bilgiler yalnız satın aldığınız içeriği size vermek, geri yüklemek, iadeleri işlemek ve yasal muhasebe yükümlülüklerini yerine getirmek için kullanılır. Satın alma kayıtları, vergi ve muhasebe mevzuatının gerektirdiği süre boyunca saklanır. Hesabınızı silmek oyun verilerinizi siler; geçmiş satın alma kayıtları bu yasal süre boyunca saklanabilir. İade talepleri Google Play üzerinden yapılır. Ayarlar › Hakkında › Satın almaları geri yükle ile satın almalarınızı yeni bir cihaza taşıyabilirsiniz.</p>
+<p>Bu bilgiler yalnız satın aldığınız içeriği size vermek, geri yüklemek, iadeleri işlemek ve yasal muhasebe yükümlülüklerini yerine getirmek için kullanılır. Satın alma kayıtları, vergi ve muhasebe mevzuatının gerektirdiği süre boyunca saklanır. Hesabınızı silmek oyun verilerinizi siler; geçmiş satın alma kayıtları bu yasal süre boyunca saklanabilir. İade talepleri Google Play üzerinden yapılır. </p>
+<p><strong>Yeni cihaza geçerken:</strong> Ayarlar › Hakkında › Satın almaları geri yükle, Destekçi Paketi’ni yeni cihazınıza getirir. Satın aldığınız elmaslar ise oyun kaydınızla birlikte taşınır; bunun için en güvenli yol Floweria hesabınızdaki bulut yedeğidir. Kaydınızın hiçbir yedeği yoksa elmaslar yeni cihaza gelmeyebilir.</p>
 <p>RevenueCat gizlilik politikası: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a> · Google gizlilik politikası: <a href="https://policies.google.com/privacy?hl=tr">policies.google.com/privacy</a></p>
 </section>
 
@@ -114,12 +118,13 @@
 <h2 id="nerede">Nerede saklanır</h2>
 <ul>
 <li><strong>Google Firebase Authentication:</strong> e-posta adresi, parola (kullanıyorsanız), Google ile giriş yaptıysanız Google hesap kimliğiniz ve hesap kimliği. Google’ın altyapısında işlenir; bu nedenle verileriniz bulunduğunuz ülkenin dışında da işlenebilir.</li>
-<li><strong>Neon (PostgreSQL veritabanı):</strong> oyun yedeği ve hesap durumu. Avrupa Birliği’nde, Almanya’daki (Frankfurt) sunucularda saklanır.</li>
+<li><strong>Neon (PostgreSQL veritabanı):</strong> oyun yedeği (varsa satın alma listesiyle birlikte) ve hesap durumu. Avrupa Birliği’nde, Almanya’daki (Frankfurt) sunucularda saklanır.</li>
 <li><strong>RevenueCat (satın almalar, Android):</strong> <a href="#satin-almalar">Uygulama içi satın almalar</a> bölümünde anlatılan satın alma kayıtları. RevenueCat, Inc. ABD’de bulunduğu için bu veriler ABD’de işlenebilir.</li>
 <li><strong>Cihazınız:</strong> oyun ilerlemesi ve tercihler, sahip olduğunuz satın almalar ve günlük ödüllü video sayacı. Hesap açtıysanız oturumunuzu açık tutan giriş anahtarı da oyunun kendi depolama alanındadır. E-posta adresiniz ve parolanız cihazda saklanmaz.</li>
+<li><strong>Google hesabınızdaki Android yedeği (açıksa):</strong> <a href="#android-yedegi">Android’in kendi yedeklemesi</a> bölümünde anlatılan kayıt kopyası. Google’da, sizin hesabınızda durur; biz erişemeyiz.</li>
 </ul>
 <p>Oyun ile bu hizmetler arasındaki tüm bağlantılar şifrelidir (HTTPS). Her internet bağlantısında olduğu gibi, bu hizmetler bağlanan cihazın IP adresini teknik olarak görür; bu adres bizim veritabanımızda saklanmaz.</p>
-<p>Google Play sipariş kayıtlarınızı Google hesabınızda kendisi tutar; Google AdMob da reklam verilerini Google’ın kendi kurallarına göre işler. Bunların hiçbiri bizde saklanmaz.</p>
+<p>Google Play sipariş kayıtlarınızı Google hesabınızda kendisi tutar; Google AdMob da reklam verilerini Google’ın kendi kurallarına göre işler. Google’ın tuttuğu bu kayıtlar bizde saklanmaz.</p>
 <p>Bu sayfa GitHub Pages üzerinde yayımlanır. Sayfada çerez, takip kodu ya da dış betik yoktur. GitHub, güvenlik amacıyla ziyaretçilerin IP adresini kendi kurallarına göre kaydedebilir.</p>
 </section>
 
@@ -142,7 +147,8 @@
 <ul>
 <li><strong>Hesap ve yedek:</strong> siz silene kadar. Hesabı oyunun içinden sildiğinizde hemen silinir. Hizmet sağlayıcıların yedek kopyalarında kalan kayıtlar en geç 30 gün içinde kendiliğinden silinir.</li>
 <li><strong>Dondurulmuş hesap:</strong> eşitleme durur; hesap ve yedek, siz yeniden açana ya da silene kadar saklanır.</li>
-<li><strong>Satın alma kayıtları:</strong> hesabınızı silseniz bile vergi ve muhasebe mevzuatının gerektirdiği süre boyunca (bkz. <a href="#satin-almalar">Uygulama içi satın almalar</a>). Google Play sipariş geçmişini Google’ın kendi kurallarına göre tutar.</li>
+<li><strong>Satın alma kayıtları:</strong> hesabınızı silseniz bile vergi ve muhasebe mevzuatının gerektirdiği süre boyunca (bkz. <a href="#satin-almalar">Uygulama içi satın almalar</a>). Google Play sipariş geçmişini Google’ın kendi kurallarına göre tutar. Bulut yedeğinizdeki satın alma listesi hesabınızla birlikte silinir.</li>
+<li><strong>Android yedeği:</strong> Google, kendi yedekleme kurallarına göre tutar. Floweria hesabını silmek bu kopyayı silmez; kopyayı Google hesabınızdaki yedeklerden silebilirsiniz.</li>
 <li><strong>Ödüllü video verileri:</strong> Floweria hiçbirini saklamaz. Google reklam verilerini kendi kurallarına göre tutar; günlük video sayacı cihazınızda kalır.</li>
 <li><strong>Destek e-postaları:</strong> talebiniz için gerektiği sürece.</li>
 <li><strong>Cihazdaki veriler:</strong> oyunu kaldırana ya da verilerini temizleyene kadar cihazınızda.</li>
@@ -165,7 +171,7 @@
 <p><span class="path">Ayarlar › Hesap › Hesabı dondur</span> eşitlemeyi durdurur ve bu cihazda çıkış yapar; buluttaki yedek korunur. Yeniden giriş yaptığınızda hesabı açabilirsiniz.</p>
 <h3>Cihazdaki veriler</h3>
 <ul>
-<li><strong>Android:</strong> Ayarlar › Uygulamalar › Floweria › Depolama › Verileri temizle, ya da uygulamayı kaldırın.</li>
+<li><strong>Android:</strong> Ayarlar › Uygulamalar › Floweria › Depolama › Verileri temizle, ya da uygulamayı kaldırın. Android yedeklemesi açıksa oyunu yeniden kurduğunuzda kaydınız geri gelebilir; istemiyorsanız Google hesabınızdaki yedeği de silin.</li>
 <li><strong>iPhone:</strong> Floweria simgesine basılı tutup Uygulamayı Sil’e dokunun (ya da Ayarlar › Genel › iPhone Saklama Alanı › Floweria › Uygulamayı Sil).</li>
 <li><strong>Google Play Oyunlar:</strong> Play Oyunlar’a kaydedilen verileri Google Play Oyunlar uygulamasının ayarlarından silebilirsiniz.</li>
 </ul>
@@ -208,6 +214,7 @@
 <section aria-labelledby="degisiklikler">
 <h2 id="degisiklikler">Değişiklikler</h2>
 <p>Bu politikayı oyun değiştikçe güncelleriz. Güncel sürüm her zaman bu adrestedir ve üstteki “son güncelleme” tarihi değişir. Verilerin kullanımında önemli bir değişiklik olursa bunu bu sayfanın başında açıkça belirtiriz.</p>
+<p><strong>22 Aralık 2026:</strong> Android’in kendi yedeklemesi, bulut yedeğinde ve Google Play Oyunlar kopyasında bulunan satın alma listesi (2.0.1 sürümünden itibaren) ve satın alınan elmasların yeni cihaza nasıl taşındığı açıklandı.</p>
 <p><strong>18 Aralık 2026:</strong> Android sürümüne isteğe bağlı Google ile giriş, Google Play ve RevenueCat üzerinden isteğe bağlı uygulama içi satın almalar ve Google AdMob üzerinden isteğe bağlı ödüllü videolar eklendi.</p>
 <p>Bu politika Türkçe ve İngilizce yayımlanır. Oyunun diğer dillerinde, Ayarlar › Gizlilik ekranındaki özet geçerlidir.</p>
 </section>
