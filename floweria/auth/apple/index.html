@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<!-- Nothing may be loaded from or sent to anywhere: only this page's own style and script run. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Floweria · Sign in with Apple</title>
+<style>
+	:root { --paper: #fbf5e9; --card: #fffaf0; --ink: #3b2a1e; --soft: #6a5443; --rule: #e3d3b4; --key: #3a5229; --key-ink: #fffaf0; --focus: #2f6fb2; }
+	@media (prefers-color-scheme: dark) {
+		:root { --paper: #1f1a14; --card: #262019; --ink: #f1e6d2; --soft: #c9b89c; --rule: #463a2b; --key: #c3dba6; --key-ink: #1f1a14; --focus: #8fc1f2; }
+	}
+	* { box-sizing: border-box; }
+	html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+	body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: var(--paper); color: var(--ink); font-family: "Avenir Next", Avenir, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size: 1.0625rem; line-height: 1.6; }
+	main { width: 100%; max-width: 26rem; padding: 2rem 1.5rem; background: var(--card); border: 1px solid var(--rule); border-radius: 1.25rem; text-align: center; }
+	h1 { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.2; }
+	p { margin: 0 0 1rem; }
+	.soft { margin: 1.25rem 0 0; color: var(--soft); font-size: 0.9375rem; }
+	.key { display: block; min-height: 3.25rem; padding: 0.8rem 1.25rem; border-radius: 1.625rem; background: var(--key); color: var(--key-ink); font-weight: 700; text-decoration: none; }
+	.key:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+	[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Floweria</h1>
+<p id="status" role="status"></p>
+<a id="back" class="key" href="#" hidden></a>
+<p id="note" class="soft" hidden></p>
+<noscript>
+<p>Please turn on JavaScript in your browser, then sign in from Floweria once more.</p>
+<p lang="tr">Tarayıcında JavaScript’i aç, sonra Floweria’dan yeniden giriş yap.</p>
+</noscript>
+</main>
+<script>
+// Apple sends its answer in the part of the address after "#" (response_mode=fragment), which a
+// browser never sends to a server. This page hands exactly two values to the game, the ID token
+// and the state the game started with, and only to Floweria's own address. Apple's authorization
+// code is dropped; nothing is stored, logged or sent anywhere else.
+(function () {
+	"use strict";
+	var APP = "com.ghostfelina.floweria";
+	var COPY = {
+		en: {
+			done: "Apple has signed you in. Floweria opens by itself in a moment.",
+			stopped: "You stopped the sign-in. Nothing was changed.",
+			failed: "Apple could not finish the sign-in. Go back to Floweria and try again.",
+			direct: "This page only takes you back from Apple to Floweria. To sign in, open Floweria and choose Continue with Apple.",
+			back: "Back to Floweria",
+			note: "If nothing happens, tap the button."
+		},
+		tr: {
+			done: "Apple ile giriş tamam. Floweria birazdan kendiliğinden açılır.",
+			stopped: "Girişten vazgeçtin. Hiçbir şey değişmedi.",
+			failed: "Apple girişi tamamlayamadı. Floweria’ya dönüp yeniden dene.",
+			direct: "Bu sayfa yalnızca Apple’dan Floweria’ya geri döndürür. Giriş yapmak için Floweria’yı aç ve Apple ile devam et’i seç.",
+			back: "Floweria’ya dön",
+			note: "Bir şey olmazsa düğmeye dokun."
+		}
+	};
+	var first = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+	var lang = /^tr\b/i.test(first) ? "tr" : "en";
+	var copy = COPY[lang];
+	document.documentElement.lang = lang;
+
+	function show(id, text) {
+		var node = document.getElementById(id);
+		node.textContent = text;
+		node.hidden = false;
+		return node;
+	}
+
+	var answer = new URLSearchParams(location.hash.slice(1));
+	var state = answer.get("state") || "";
+	var token = answer.get("id_token") || "";
+	var error = answer.get("error") || "";
+	// The answer leaves the address bar and the history before anything else happens.
+	if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+
+	// Both values have a fixed form, so nothing else can be slipped into the link.
+	if (!/^[0-9a-f]{32}$/.test(state)) {
+		show("status", copy.direct);
+		return;
+	}
+	var good = !error && token.length < 8192 && /^[\w-]+\.[\w-]+\.[\w-]+$/.test(token);
+	var path = "://auth/apple?state=" + state + (good ? "&id_token=" + token : "");
+	show("status", good ? copy.done : error === "user_cancelled_authorize" ? copy.stopped : copy.failed);
+	show("back", copy.back).href = APP + path;
+	if (!good && error !== "user_cancelled_authorize") return;
+	show("note", copy.note);
+	// Android opens the named app and no other one; elsewhere the game's own address does it.
+	location.replace(/Android/i.test(navigator.userAgent)
+		? "intent" + path + "#Intent;scheme=" + APP + ";package=" + APP + ";end"
+		: APP + path);
+})();
+</script>
+</body>
+</html>
